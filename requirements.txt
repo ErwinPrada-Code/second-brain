@@ -1,0 +1,13 @@
+# ── API ──────────────────────────────────────────────
+fastapi          # Framework para construir la API REST
+uvicorn          # Servidor que corre FastAPI
+
+# ── Base de datos vectorial ───────────────────────────
+chromadb         # Base de datos vectorial local (guarda los embeddings)
+
+# ── Embeddings ────────────────────────────────────────
+sentence-transformers  # Convierte texto en números (embeddings), corre local y es gratis
+
+# ── Utilidades ────────────────────────────────────────
+python-dotenv    # Lee variables de entorno desde un archivo .env
+pydantic         # Valida los datos que entran y salen de la API (ya viene con FastAPI)
