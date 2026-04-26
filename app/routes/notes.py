@@ -14,10 +14,10 @@ def eliminar(nota: Nota_eliminar):
     eliminar_nota(nota.id)
     return{"mensaje": "Nota eliminada"}
 
-@router.put("/notas/actulizar")
-def actulizar(nota: Nota):
+@router.put("/notas/actualizar")
+def actualizar(nota: Nota):
     actualizar_nota(nota.id,nota.texto)
-    return{"mensaje": "Nota actulizada"}
+    return{"mensaje": "Nota actualizada"}
 
 @router.post("/notas/buscar")
 def pregunta(nota: Nota_pregunta):
