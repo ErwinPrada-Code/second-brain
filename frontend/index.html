@@ -1,25 +1,104 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <link rel="stylesheet" href="style.css">
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Segunda Memoria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  </head>
-  <body>
-    <h1>Segunda memoria</h1>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
 
-    <input type="text" id="guardar_nota" placeholder="Agregar Nota">
-    <button id="btnGuardar">Guardar</button>
+  <main class="container">
 
-    <input type="text" id="buscar_nota" placeholder="Buscar Nota">
-    <button id="btnBuscar">Buscar</button>
+    <header class="header">
+      <div class="header-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="13" stroke="var(--accent)" stroke-width="1.5"/>
+          <path d="M8 14 Q11 8 14 14 Q17 20 20 14" stroke="var(--accent)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <circle cx="14" cy="14" r="2" fill="var(--accent)"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="title">Segunda Memoria</h1>
+        <p class="subtitle">Tu repositorio personal de conocimiento</p>
+      </div>
+    </header>
 
-    <h2>Lista de tareas</h2>
+    <div class="panel-grid">
 
-    <div id="lista_tareas">
+      <!-- Panel Guardar -->
+      <section class="panel" id="panel-guardar">
+        <div class="panel-label">
+          <span class="dot"></span>
+          Guardar nota
+        </div>
+        <div class="input-group">
+          <textarea
+            id="guardar_nota"
+            rows="4"
+            placeholder="Escribe algo que quieras recordar..."
+          ></textarea>
+          <!-- FIX: type="button" evita que el navegador trate este botón como type="submit" -->
+          <button type="button" class="btn btn-primary" id="btnGuardar">
+            <svg id="iconGuardar" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span id="btnGuardarLabel">Guardar</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Panel Buscar -->
+      <section class="panel" id="panel-buscar">
+        <div class="panel-label">
+          <span class="dot dot--search"></span>
+          Buscar por similitud
+        </div>
+        <div class="input-group">
+          <input
+            type="text"
+            id="buscar_nota"
+            placeholder="¿Qué quieres encontrar?"
+          />
+          <!-- FIX: type="button" evita que el navegador trate este botón como type="submit" -->
+          <button type="button" class="btn btn-secondary" id="btnBuscar">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M10 10l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            Buscar
+          </button>
+        </div>
+      </section>
 
     </div>
 
-    <script src="app.js"></script>
-  </body>
+    <!-- Resultados -->
+    <section class="results-section">
+      <div class="results-header">
+        <span class="results-title">Resultados</span>
+        <span class="results-badge" id="results-count">—</span>
+      </div>
+      <div id="lista_tareas" class="results-list">
+        <div class="empty-state">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" opacity="0.3">
+            <rect x="8" y="6" width="24" height="30" rx="3" stroke="var(--text-muted)" stroke-width="1.5"/>
+            <path d="M14 14h12M14 20h8M14 26h5" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <p>Busca algo para ver tus notas aquí</p>
+        </div>
+      </div>
+    </section>
 
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
 </html>
