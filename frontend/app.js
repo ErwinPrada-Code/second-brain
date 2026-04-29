@@ -75,7 +75,7 @@ async function GuardarNota(e) {
     // ── Nota nueva ────────────────────────────────────────────
     const nuevoId = crypto.randomUUID();
 
-    respuesta = await fetch('http://localhost:8000/notas/guardar', {
+    respuesta = await fetch('/notas/guardar', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: nuevoId, texto: notaInput })
@@ -98,7 +98,7 @@ async function GuardarNota(e) {
 
   } else {
     // ── Edición de nota existente ─────────────────────────────
-    respuesta = await fetch('http://localhost:8000/notas/actualizar', {
+    respuesta = await fetch('/notas/actualizar', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: idEditando, texto: notaInput })
@@ -128,26 +128,29 @@ async function GuardarNota(e) {
 async function BuscarNota(e) {
   e.preventDefault();
   const notaInput = document.getElementById('buscar_nota').value.trim();
-
   if (notaInput === '') {
     showToast('Por favor, ingrese un texto para buscar.');
     return;
   }
-
-  const respuesta = await fetch('http://localhost:8000/notas/buscar', {
+  const respuesta = await fetch('/notas/buscar', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ texto: notaInput })
   });
 
+  if (!respuesta.ok) {
+    const errorData = await respuesta.json().catch(() => ({}));
+    showToast(errorData.detail || 'Error al buscar notas');
+    return;
+  }
+
   const resultado = await respuesta.json();
   const listaTareas = document.getElementById('lista_tareas');
-  const notas = resultado.mensaje.documents[0];
-  const ids   = resultado.mensaje.ids[0];
+  const notas = resultado.resultados || [];
 
   listaTareas.innerHTML = '';
 
-  if (!notas || notas.length === 0) {
+  if (notas.length === 0) {
     listaTareas.innerHTML = `
       <div class="empty-state">
         <p>No se encontraron notas similares.</p>
@@ -156,8 +159,8 @@ async function BuscarNota(e) {
     return;
   }
 
-  notas.forEach((nota, i) => {
-    listaTareas.appendChild(crearTarjeta(nota, ids[i], i * 60));
+  notas.forEach((item, i) => {
+    listaTareas.appendChild(crearTarjeta(item.texto, item.id, i * 60));
   });
 
   document.getElementById('buscar_nota').value = '';
@@ -167,7 +170,7 @@ async function BuscarNota(e) {
 // ── Eliminar nota ─────────────────────────────────────────────
 // Recibe el elemento card directamente para borrarlo del DOM sin tocar las demás
 async function EliminarNota(id, cardEl) {
-  const respuesta = await fetch('http://localhost:8000/notas/eliminar', {
+  const respuesta = await fetch('/notas/eliminar', {
     method: 'DELETE',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ id })

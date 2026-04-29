@@ -1,5 +1,6 @@
 from fastapi import FastAPI
-from routes import notes
+from fastapi.staticfiles import StaticFiles
+from .routes.notes import router as notes_router
 from dotenv import load_dotenv
 import os
 import uvicorn
@@ -8,8 +9,11 @@ from fastapi.middleware.cors import CORSMiddleware
 load_dotenv()
 
 app = FastAPI()
-app.include_router(notes.router)
 
+app.include_router(notes_router)
+
+# ✅ Sirve el frontend desde la carpeta correcta
+app.mount("/", StaticFiles(directory="frontend", html=True), name="static")
 
 app.add_middleware(
     CORSMiddleware,
@@ -19,5 +23,8 @@ app.add_middleware(
 )
 
 if __name__ == "__main__":
-    uvicorn.run(app, host=os.getenv("API_HOST"), port=int(os.getenv("API_PORT")))
-    print("Funciona")
+    uvicorn.run(
+        app,
+        host=os.getenv("API_HOST", "0.0.0.0"),
+        port=int(os.getenv("API_PORT", 8000))
+    )
