@@ -1,13 +1,15 @@
+import uuid
 from fastapi import APIRouter
 from ..database import buscar_nota, guardar_nota, eliminar_nota, actualizar_nota
-from ..models import Nota, Nota_eliminar, Nota_pregunta
+from ..models import Nota, Nota_eliminar, Nota_pregunta, Nota_nueva
 
 router = APIRouter()
 
 @router.post("/notas/guardar")
-def guardar(nota: Nota):
-    guardar_nota(nota.id, nota.texto)
-    return {"mensaje": "Nota guardada"}
+def guardar(nota: Nota_nueva):
+    nuevo_id = str(uuid.uuid4())
+    guardar_nota(nuevo_id, nota.texto)
+    return {"mensaje": "Nota guardada", "id": nuevo_id}
 
 @router.delete("/notas/eliminar")
 def eliminar(nota: Nota_eliminar):

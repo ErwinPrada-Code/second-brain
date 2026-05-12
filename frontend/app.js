@@ -73,15 +73,13 @@ async function GuardarNota(e) {
 
   if (idEditando === null) {
     // ── Nota nueva ────────────────────────────────────────────
-    const nuevoId = crypto.randomUUID();
-
     respuesta = await fetch('/notas/guardar', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: nuevoId, texto: notaInput })
+      body: JSON.stringify({ texto: notaInput })
     });
-
     const resultado = await respuesta.json();
+    const nuevoId = resultado.id;
 
     // FIX: agregar la nueva tarjeta al DOM sin recargar la página.
     // Se elimina el empty-state si existe y se inserta la tarjeta al inicio de la lista.

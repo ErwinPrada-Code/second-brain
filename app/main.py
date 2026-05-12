@@ -12,8 +12,7 @@ app = FastAPI()
 
 app.include_router(notes_router)
 
-# ✅ Sirve el frontend desde la carpeta correcta
-app.mount("/", StaticFiles(directory="frontend", html=True), name="static")
+app.mount("/", StaticFiles(directory="./frontend", html=True), name="static")
 
 app.add_middleware(
     CORSMiddleware,

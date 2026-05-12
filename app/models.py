@@ -1,5 +1,8 @@
 from pydantic import BaseModel
 
+class Nota_nueva(BaseModel):
+    texto: str
+
 class Nota(BaseModel):
     id: str
     texto: str

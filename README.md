@@ -1,165 +1,147 @@
-# 🧠 Segunda Memoria — App de Notas con Búsqueda Semántica
+# 🧠 Segunda Memoria — Second Brain
 
-> Guarda notas, ideas y links. Luego pregúntale cosas como *"¿qué apunté sobre bases de datos?"* y encuentra respuestas por **significado**, no por palabras exactas.
-
----
-
-## 📌 ¿Qué es esto?
-
-Segunda Memoria es una aplicación personal de notas potenciada con **inteligencia artificial**. A diferencia de las apps de notas tradicionales, esta no busca por palabras clave — entiende el **significado** de tus preguntas y encuentra las notas más relevantes aunque uses palabras completamente distintas.
-
-Este proyecto es parte de mi portafolio como desarrollador. Si te interesa conectar o tienes feedback, puedes encontrarme en [LinkedIn](https://www.linkedin.com/in/erwin-prada).
+Tu repositorio personal de conocimiento con **búsqueda semántica**. Guarda notas, ideas y fragmentos de texto, y recupéralos usando lenguaje natural — no palabras clave exactas.
 
 ---
 
-## ✨ Funcionalidades
+## El problema
 
-- 📝 Guardar notas, ideas y links
-- 🔍 Búsqueda semántica en lenguaje natural
-- ✏️ Editar y eliminar notas
-- 🌐 Accesible desde cualquier dispositivo (PC y celular)
-- 💾 Almacenamiento local con base de datos vectorial
+Los sistemas de notas tradicionales buscan por palabras exactas. Si guardaste *"cómo optimizar consultas en PostgreSQL"* y buscas *"mejorar rendimiento de base de datos"*, no encuentras nada.
+
+Segunda Memoria entiende el **significado** de lo que escribes, no solo las palabras.
 
 ---
 
-## 🛠️ Tecnologías utilizadas
+## Funcionalidades
 
-| Tecnología | Rol |
-|---|---|
-| **Python** | Lenguaje principal |
-| **FastAPI** | API REST |
-| **ChromaDB** | Base de datos vectorial local |
-| **Sentence Transformers** | Modelo de embeddings (`all-MiniLM-L6-v2`) |
-| **Uvicorn** | Servidor ASGI |
-| **Pydantic** | Validación de datos |
+- **Guardar notas** — texto libre, ideas, fragmentos, links
+- **Búsqueda semántica** — encuentra notas por significado, no por coincidencia exacta
+- **Editar y eliminar** — CRUD completo desde la interfaz
+- **Score de similitud** — cada resultado muestra qué tan relevante es
+- **Despliegue propio** — corre en tu servidor, tus datos no salen a ningún servicio externo
 
 ---
 
-## 🏗️ Arquitectura
+## Stack tecnológico
 
-```
-[Cliente 📱💻]
-      │
-      │ HTTP
-      ▼
-[FastAPI — Uvicorn]
-      │
-      ├──► embeddings.py → Convierte texto en vectores
-      │
-      └──► database.py   → Guarda/busca en ChromaDB
-                │
-                ▼
-           [data/ — ChromaDB]
-```
-
-Cuando guardas una nota, el texto se convierte en una lista de números que representa su **significado**. Al hacer una pregunta, esa pregunta también se convierte en números y Chroma encuentra las notas con números más cercanos — las más relevantes semánticamente.
+| Capa | Tecnología |
+|------|-----------|
+| Backend | Python 3.10+, FastAPI |
+| Embeddings | sentence-transformers (`all-MiniLM-L6-v2`) |
+| Base de datos vectorial | ChromaDB |
+| Frontend | HTML, CSS, JavaScript (vanilla) |
+| Servidor | Ubuntu Server, systemd |
+| Acceso externo | Cloudflare Tunnel |
 
 ---
 
-## 🚀 Instalación y uso
+## Instalación
 
-### Requisitos previos
-
+### Requisitos
 - Python 3.10+
+- pip
 - Git
 
 ### Pasos
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/ErwinPrada-Code/segunda-memoria.git
-cd segunda-memoria
+git clone https://github.com/ErwinPrada-Code/second-brain.git
+cd second-brain
 
-# 2. Instalar dependencias
+# 2. Crear entorno virtual
+python3 -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+
+# 3. Instalar dependencias
 pip install -r requirements.txt
 
-# 3. Configurar variables de entorno
+# 4. Configurar variables de entorno
 cp .env.example .env
-# Edita el .env si necesitas cambiar alguna configuración
+# Editar .env con tus valores
 
-# 4. Correr el servidor
-python app/main.py
+# 5. Iniciar el servidor
+python -m app.main
 ```
 
-### Acceder a la API
+El servidor corre en `http://localhost:8000` por defecto.
 
-Una vez corriendo, abre tu navegador en:
-
-```
-http://localhost:8000/docs
-```
-
-Verás la documentación interactiva de Swagger donde puedes probar todos los endpoints.
-
----
-
-## 📡 Endpoints
-
-| Método | Ruta | Descripción |
-|---|---|---|
-| `POST` | `/notas/guardar` | Guarda una nota nueva |
-| `POST` | `/notas/buscar` | Busca notas por significado |
-| `PUT` | `/notas/actualizar` | Actualiza una nota existente |
-| `DELETE` | `/notas/eliminar` | Elimina una nota por ID |
-
----
-
-## 📁 Estructura del proyecto
-
-```
-segunda-memoria/
-├── app/
-│   ├── main.py           # Punto de entrada, arranca FastAPI
-│   ├── database.py       # Conexión y operaciones con ChromaDB
-│   ├── embeddings.py     # Conversión de texto a vectores
-│   ├── models.py         # Esquemas de datos con Pydantic
-│   └── routes/
-│       └── notes.py      # Endpoints de la API
-├── frontend/             # Interfaz web (en desarrollo)
-├── data/                 # Base de datos local (generada automáticamente)
-├── .env.example          # Plantilla de configuración
-├── requirements.txt      # Dependencias del proyecto
-└── README.md
-```
-
----
-
-## ⚙️ Variables de entorno
-
-Crea un archivo `.env` basado en `.env.example`:
+### Variables de entorno (`.env`)
 
 ```env
-CHROMA_PATH=../data
+CHROMA_PATH=./data
 EMBEDDING_MODEL=all-MiniLM-L6-v2
 API_HOST=0.0.0.0
 API_PORT=8000
-COLLECTION_NAME=notes
+COLLECTION_NAME=notas
 ```
 
 ---
 
-## 🗺️ Roadmap
+## Uso
 
-- [x] Backend con FastAPI
-- [x] Base de datos vectorial con ChromaDB
-- [x] Búsqueda semántica funcional
-- [ ] Frontend web (HTML/CSS/JS)
-- [ ] Soporte para guardar links con scraping automático
-- [ ] Autenticación de usuario
-- [ ] Despliegue en servidor propio
+### Desde la interfaz web
+
+Abre `http://localhost:8000` en tu navegador. Desde ahí puedes guardar, buscar, editar y eliminar notas.
+
+### Desde la API directamente
+
+**Guardar una nota:**
+```bash
+curl -X POST /notas/guardar \
+  -H "Content-Type: application/json" \
+  -d '{"texto": "Los índices en PostgreSQL mejoran el rendimiento en consultas frecuentes"}'
+```
+
+**Buscar por significado:**
+```bash
+curl -X POST /notas/buscar \
+  -H "Content-Type: application/json" \
+  -d '{"texto": "cómo optimizar bases de datos"}'
+```
+
+**Respuesta:**
+```json
+{
+  "resultados": [
+    {
+      "id": "3f2a1b...",
+      "texto": "Los índices en PostgreSQL mejoran el rendimiento en consultas frecuentes",
+      "similitud": 0.847
+    }
+  ]
+}
+```
 
 ---
 
-## 👨‍💻 Autor
+## Cómo funciona la búsqueda semántica
 
-**Erwin Prada**  
-Estudiante de desarrollo de software apasionado por la IA y las aplicaciones prácticas.
+1. Al guardar una nota, el modelo `all-MiniLM-L6-v2` convierte el texto en un **vector de 384 dimensiones** (embedding)
+2. Ese vector se almacena en **ChromaDB**
+3. Al buscar, tu consulta también se convierte en un vector
+4. ChromaDB encuentra los vectores más **cercanos geométricamente** — eso equivale a notas con significado similar
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Erwin%20Prada-blue?logo=linkedin)](https://www.linkedin.com/in/erwin-prada)
-[![GitHub](https://img.shields.io/badge/GitHub-ErwinPrada--Code-black?logo=github)](https://github.com/ErwinPrada-Code)
+Todo corre **localmente**, sin APIs externas de IA.
 
 ---
 
-## 📄 Licencia
+## Roadmap
 
-MIT License — siéntete libre de usar, modificar y distribuir este proyecto.
+- [ ] Fechas de expiración para notas
+- [ ] Scraping automático de links guardados
+- [ ] Etiquetas y categorías
+- [ ] Exportar notas a Markdown
+- [ ] Autenticación básica
+
+---
+
+## Autor
+
+**Erwin Prada** — Desarrollador Backend
+
+- GitHub: [@ErwinPrada-Code](https://github.com/ErwinPrada-Code)
+- LinkedIn: [Erwin Prada](https://www.linkedin.com/in/erwin-prada-b06b16364/)
+
+---
+
